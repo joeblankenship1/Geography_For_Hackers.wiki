@@ -157,6 +157,9 @@ Finally, we will create geometry columns and indexes:
     SELECT AddGeometryColumn ('public','geoname','the_geom',4326,'POINT',2);
     UPDATE geoname SET the_geom = ST_PointFromText('POINT(' || longitude || ' ' || latitude || ')', 4326);
     CREATE INDEX idx_geoname_the_geom ON public.geoname USING gist(the_geom);
+    SELECT AddGeometryColumn ('public','postalcodes','the_geom',4326,'POINT',2);
+    UPDATE postalcodes SET the_geom = ST_PointFromText('POINT(' || longitude || ' ' || latitude || ')', 4326);
+    CREATE INDEX idx_postalcodes_the_geom ON public.postalcodes USING gist(the_geom);
 
 ## Known Issues
 
