@@ -136,11 +136,27 @@ Then we copy the data into its respective table:
     copy geoname (geonameid,name,asciiname,alternatenames,latitude,longitude,fclass,fcode,country,cc2,admin1,admin2,admin3,admin4,population,elevation,gtopo30,timezone,moddate) from '/absolutePath/allCountries.txt' null as '';
     copy alternatename  (alternatenameid,geonameid,isolanguage,alternatename,ispreferredname,isshortname,iscolloquial,ishistoric) from '/absolutePath/alternateNames.txt' null as '';
     copy countryinfo (iso_alpha2,iso_alpha3,iso_numeric,fips_code,name,capital,areainsqkm,population,continent,tld,currencycode,currencyname,phone,postalcode,postalcoderegex,languages,geonameid,neighbors,equivfipscode) from '/absolutePath/countryInfo.txt' null as '';
-    
+    copy iso_languagecodes (iso_639_3,iso_639_2,iso_639_1,language_name) from '/absolutePath/iso-languagecodes.txt.tmp' null as '';
+    copy admin2CodesAscii (code,name,nameAscii,geonameid) from '/absolutePath/admin2Codes.txt' null as '';
+    copy featureCodes (code,name,description) from '/absolutePath/featureCodes_en.txt' null as '';
+    copy timeZones (timeZoneId,GMT_offset,DST_offset,raw_offset) from '/absolutePath/timeZones.txt.tmp' null as '';
+    copy postalcodes (countrycode,postalcode,placename,admin1name,admin1code,admin2name,admin2code,admin3name,admin3code,latitude,longitude,accuracy) from '/absolutePath/postalcodes/allCountries.txt' null as '';
+
+Make sure to adjust your path information before executing these commands. You may need to adjust the access permissions (see Known Issues).
+
 Then we need to indicate which fields are primary keys and delineate foreign key constraints:
 
-    
+    ALTER TABLE ONLY alternatename ADD CONSTRAINT pk_alternatenameid PRIMARY KEY (alternatenameid);
+    ALTER TABLE ONLY geoname ADD CONSTRAINT pk_geonameid PRIMARY KEY (geonameid);
+    ALTER TABLE ONLY countryinfo ADD CONSTRAINT pk_iso_alpha2 PRIMARY KEY (iso_alpha2);
+    ALTER TABLE ONLY countryinfo ADD CONSTRAINT fk_geonameid FOREIGN KEY (geonameid) REFERENCES geoname(geonameid);
+    ALTER TABLE ONLY alternatename ADD CONSTRAINT fk_geonameid FOREIGN KEY (geonameid) REFERENCES geoname(geonameid);
 
+Finally, we will create geometry columns and indexes:
+
+    SELECT AddGeometryColumn ('public','geoname','the_geom',4326,'POINT',2);
+    UPDATE geoname SET the_geom = ST_PointFromText('POINT(' || longitude || ' ' || latitude || ')', 4326);
+    CREATE INDEX idx_geoname_the_geom ON public.geoname USING gist(the_geom);
 
 ## Known Issues
 
@@ -148,9 +164,12 @@ Then we need to indicate which fields are primary keys and delineate foreign key
     * Try to use the absolute path from root to the file
     * Try to change the permissions of the folder (in linux its chmod [rwx per user] file or folder)
     * Try to use system user or a created user in PostgreSQL with read/write access to the database instead of postgres user
-* Tags are stored in hstore for quick indexing per unique object per table.
-    * Make sure you setup your styles before hand as this is what the tables use for the schema.
-    * Otherwise, you will have to parse out the tags data for the desired fields.
+* The schema can change for these files
+    * Examine the files and make sure the fields match
+    * Modify or drop the table to fix fields before loading the data
+    * Modify the copy commands to reflect the proper fields
+* The default projection for GeoNames data is EPSG:4326
+    * If performing analysis with data of different projection, use PostGIS to transform one data source to the other's projection
 
 ## Sources (Many Thanks!)
 
