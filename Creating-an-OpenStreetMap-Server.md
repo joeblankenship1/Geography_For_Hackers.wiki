@@ -168,7 +168,7 @@ The new user should then be able to read the tables in the database using their 
 
 ## Known Issues
 
-* When attempting to run osm2pgsql, sometimes will throw an error stating you don't have permission to access the file.
+* When attempting to run osm2pgsql, sometimes it will throw an error stating you don't have permission to access the file.
     * Try to use the absolute path from root to the file
     * Try to change the permissions of the folder (in linux its chmod [rwx per user] file or folder)
     * Try to use system user or a created user in PostgreSQL with read/write access to the database instead of postgres user
