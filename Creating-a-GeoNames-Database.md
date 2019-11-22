@@ -139,7 +139,7 @@ Then we copy the data into its respective table:
     copy iso_languagecodes (iso_639_3,iso_639_2,iso_639_1,language_name) from '/absolutePath/iso-languagecodes.txt.tmp' null as '';
     copy admin2CodesAscii (code,name,nameAscii,geonameid) from '/absolutePath/admin2Codes.txt' null as '';
     copy featureCodes (code,name,description) from '/absolutePath/featureCodes_en.txt' null as '';
-    copy timeZones (timeZoneId,GMT_offset,DST_offset,raw_offset) from '/absolutePath/timeZones.txt.tmp' null as '';
+    copy timeZones (countryCode,timeZoneId,GMT_offset,DST_offset,raw_offset) from '/absolutePath/timeZones.txt.tmp' null as '';
     copy postalcodes (countrycode,postalcode,placename,admin1name,admin1code,admin2name,admin2code,admin3name,admin3code,latitude,longitude,accuracy) from '/absolutePath/postalcodes/allCountries.txt' null as '';
 
 Make sure to adjust your path information before executing these commands. You may need to adjust the access permissions (see Known Issues).
