@@ -109,6 +109,7 @@ Then we create the tables for each of the text files:
      );
 
     CREATE TABLE timeZones (
+        countryCode VARCHAR(2),
         timeZoneId VARCHAR(200),
         GMT_offset NUMERIC(3,1),
         DST_offset NUMERIC(3,1),
