@@ -43,7 +43,7 @@ Then we create the tables for each of the text files:
         fclass CHAR(1),
         fcode VARCHAR(10),
         country VARCHAR(2),
-        cc2 VARCHAR(60),
+        cc2 VARCHAR(200),
         admin1 VARCHAR(20),
         admin2 VARCHAR(80),
         admin3 VARCHAR(20),
