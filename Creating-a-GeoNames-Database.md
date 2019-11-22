@@ -17,21 +17,20 @@ GeoNames data comes in tab-delimited, UTF8 encoded text files. The schema and re
     wget http://download.geonames.org/export/dump/admin2Codes.txt
     cd ~/geonames/postalcodes
     wget http://download.geonames.org/export/zip/allCountries.zip
-
-    unzip ~/geonames/allCountries.zip
+    unzip ~/geonames/postcalcodes/allCountries.zip
+    cd ~/geonames
     unzip ~/geonames/alternateNames.zip
-    unzip ~/geonames/postalcodes/allCountries.zip
+    unzip ~/geonames/allCountries.zip
 
 ## Setup the Database
 
 We first have to create the database, procedural language, and setup PostGIS (for this example, we're using version 2.2):
 
-    createdb -d geonames -U postgres
-    createlang -U postgres plpgsql geonames
-    psql -U postgres -d geonames -f /usr/share/postgresql/9.5/contrib/postgis-2.2/postgis.sql
-    psql -U postgres -d geonames -f /usr/share/postgresql/9.5/contrib/postgis-2.2/spatial_ref_sys.sql
-    psql -U postgres -d geonames -f /usr/share/postgresql/9.5/contrib/postgis-2.2/postgis_comments.sql
-
+    createdb geonames -U postgres
+    psql -U postgres -d geonames -f /usr/share/postgresql/11/contrib/postgis-3.0/postgis.sql
+    psql -U postgres -d geonames -f /usr/share/postgresql/11/contrib/postgis-3.0/spatial_ref_sys.sql
+    psql -U postgres -d geonames -f /usr/share/postgresql/11/contrib/postgis-3.0/postgis_comments.sql
+    
 Then we create the tables for each of the text files:
 
     create table geoname (
