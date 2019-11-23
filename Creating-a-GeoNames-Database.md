@@ -17,14 +17,14 @@ GeoNames data comes in tab-delimited, UTF8 encoded text files. The schema and re
     wget http://download.geonames.org/export/dump/admin2Codes.txt
     cd ~/geonames/postalcodes
     wget http://download.geonames.org/export/zip/allCountries.zip
-    unzip ~/geonames/postcalcodes/allCountries.zip
-    cd ~/geonames
-    unzip ~/geonames/alternateNames.zip
-    unzip ~/geonames/allCountries.zip
+    unzip allCountries.zip
+    cd ..
+    unzip alternateNames.zip
+    unzip allCountries.zip
 
 ## Setup the Database
 
-We first have to create the database, procedural language, and setup PostGIS (for this example, we're using version 2.2):
+We first have to create the database, procedural language, and setup PostGIS (for this example, we're using version 3.0):
 
     createdb geonames -U postgres
     psql -U postgres -d geonames -f /usr/share/postgresql/11/contrib/postgis-3.0/postgis.sql
@@ -136,10 +136,10 @@ Then we copy the data into its respective table:
     copy geoname (geonameid,name,asciiname,alternatenames,latitude,longitude,fclass,fcode,country,cc2,admin1,admin2,admin3,admin4,population,elevation,gtopo30,timezone,moddate) from '/absolutePath/allCountries.txt' null as '';
     copy alternatename  (alternatenameid,geonameid,isolanguage,alternatename,ispreferredname,isshortname,iscolloquial,ishistoric) from '/absolutePath/alternateNames.txt' null as '';
     copy countryinfo (iso_alpha2,iso_alpha3,iso_numeric,fips_code,name,capital,areainsqkm,population,continent,tld,currencycode,currencyname,phone,postalcode,postalcoderegex,languages,geonameid,neighbors,equivfipscode) from '/absolutePath/countryInfo.txt' null as '';
-    copy iso_languagecodes (iso_639_3,iso_639_2,iso_639_1,language_name) from '/absolutePath/iso-languagecodes.txt.tmp' null as '';
+    copy iso_languagecodes (iso_639_3,iso_639_2,iso_639_1,language_name) from '/absolutePath/iso-languagecodes.txt' null as '';
     copy admin2CodesAscii (code,name,nameAscii,geonameid) from '/absolutePath/admin2Codes.txt' null as '';
     copy featureCodes (code,name,description) from '/absolutePath/featureCodes_en.txt' null as '';
-    copy timeZones (countryCode,timeZoneId,GMT_offset,DST_offset,raw_offset) from '/absolutePath/timeZones.txt.tmp' null as '';
+    copy timeZones (countryCode,timeZoneId,GMT_offset,DST_offset,raw_offset) from '/absolutePath/timeZones.txt' null as '';
     copy postalcodes (countrycode,postalcode,placename,admin1name,admin1code,admin2name,admin2code,admin3name,admin3code,latitude,longitude,accuracy) from '/absolutePath/postalcodes/allCountries.txt' null as '';
 
 Make sure to adjust your path information before executing these commands. You may need to adjust the access permissions (see Known Issues).
