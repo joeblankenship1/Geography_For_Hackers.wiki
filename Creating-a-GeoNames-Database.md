@@ -15,12 +15,12 @@ GeoNames data comes in tab-delimited, UTF8 encoded text files. The schema and re
     wget http://download.geonames.org/export/dump/featureCodes_en.txt
     wget http://download.geonames.org/export/dump/timeZones.txt
     wget http://download.geonames.org/export/dump/admin2Codes.txt
+    unzip alternateNames.zip
+    unzip allCountries.zip
     cd ~/geonames/postalcodes
     wget http://download.geonames.org/export/zip/allCountries.zip
     unzip allCountries.zip
-    cd ..
-    unzip alternateNames.zip
-    unzip allCountries.zip
+    cd ~/geonames
 
 ## Setup the Database
 
